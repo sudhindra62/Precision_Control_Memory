@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Anvil P-04 · PCAM Precision Agent — Benchmark Harness
 
 Reference benchmark for **P-04 · Precision-Controlled Associative Memory**.
@@ -15,10 +16,16 @@ python self_check.py --adapter adapters.dummy:DummyAgent --quick
 ```
 
 The dummy (Π=I) is the floor every submission must beat.
+=======
+# Anvil · Problems & Evaluation
+
+Problem statements and benchmark harnesses for the Anvil hackathon.
+>>>>>>> 2627c27975cf7c5621d7d3c4ac0214400f159dbc
 
 ## Layout
 
 ```
+<<<<<<< HEAD
 adapter.py        Adapter abstract base class — one method, predict_precision
 pcam_model.py     Frozen PCAM dynamics: energy, gradient, Hessian, integrator
 data.py           Synthetic pattern + corrupted-query generation (seedable)
@@ -136,3 +143,39 @@ This is the public iteration bench. Synthetic patterns (twin-pair construction i
 ## Hardware
 
 NumPy only. CPU only. No GPU required.
+=======
+index.html              Full problem statement dashboard (open in a browser)
+bench-p01-crdt/         Benchmark harness for P-01 · CRDT-Native OLTP
+bench-p02-context/      Benchmark harness for P-02 · Persistent Context Engine
+```
+
+## Open the dashboard
+
+```
+open index.html
+```
+
+Four tabs. Two open tracks (P-01, P-02). Two sponsored tracks (P-03 Omium, P-04 MetaCognition).
+
+## Running a benchmark
+
+Each bench is pure Python, stdlib only, no external dependencies. Write an adapter that wraps your engine, run the self-check.
+
+```bash
+# P-01
+cd bench-p01-crdt
+python self_check.py --adapter adapters.dummy:DummyAdapter --fk-policy cascade
+
+# P-02
+cd bench-p02-context
+python self_check.py --adapter adapters.dummy:DummyAdapter
+```
+
+The dummy adapters are intentionally weak baselines — they validate the harness and demonstrate the interface. Your engine plugs in as `adapters/<yourteam>.py`.
+
+See each bench's own README for the adapter contract, scoring axes, and the three-layer anti-gaming model (L1 canonical / L2 property-based / L3 held-out adversarial).
+
+## License
+
+TBD.
+>>>>>>> 2627c27975cf7c5621d7d3c4ac0214400f159dbc
